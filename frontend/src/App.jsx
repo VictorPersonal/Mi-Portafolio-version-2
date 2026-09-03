@@ -1,18 +1,23 @@
 import Navbar from "./components/Navbar/Navbar";
+import ProjectCard from "./components/ProjectCard/ProjectCard";
+import Counter from "./components/Counter/counter";
 
 function App() {
     return (
         <>
             <Navbar
-                proyecto="Dulce Hogar"
-                descripcion="Hola mundo"
+                logo="Victor Oficial"
+                profesion="Desarrollador Web Full Stack"
             />
 
-            <Navbar
-                proyecto="Portafolio"
-                descripcion="Hello World"
-
+            <ProjectCard
+                title="Mi primer proyecto"
+                description="Este es mi primer proyecto de desarrollo web"
+                tecnology={["React", "Node.js", "Supabase", "Python"]}
             />
+
+            <Counter
+                />
             <main>
                 <h1>Mi portafolio profesional</h1>
 

@@ -17,3 +17,32 @@
 .navbar-links a {
     text-decoration: none;
 }
+
+.menu-button{
+    display: none; /**Propiedad que oculta el boton del menu*/
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+        flex-wrap: wrap;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .navbar-links {
+        display: none; /*Oculta los enlaces del menú inicialmente*/
+        width: 100%;
+        flex-direction: column; /*Hace que los enlaces se apilen verticalmente*/
+        margin-top: 20px;
+    }
+
+    /*Se aplica cuando el menú está activo*/
+    .navbar-links.active {
+        display: flex;
+    }
+
+}

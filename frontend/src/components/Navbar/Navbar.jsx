@@ -1,15 +1,27 @@
 import "./Navbar.css";
-{/* Se pasan parametros dentro de la función y luego en App.jsx se declaran las variables con los datos*/}
-function Navbar({proyecto, descripcion}) {
+import { useState } from "react";
+{/* Nav recibe el prop "logo", enviado desde App.jsx*/}
+function Navbar({logo, profesion}) {
+    const [menuAbierto, setMenuAbierto]= useState(false);
+    function toggleMenu() {
+        setMenuAbierto(!menuAbierto);
+    }
     return (
         <nav className="navbar">
             <div>
-                <h2>Mi Portafolio</h2>
-                <h2>{proyecto}</h2>
-                <p>{descripcion}</p>
+                <h2>{logo}</h2>
+                <p>{profesion}</p>
             </div>
-
-            <div className="navbar-links">
+            <button 
+                className="menu-button"
+                onClick={toggleMenu}
+            >
+                {menuAbierto ? "X": "☰"}
+            </button>
+            
+            {/*Cuando menuAbierto es true, se agrega la clase active CSS*/}
+            <div className={`navbar-links ${menuAbierto ? "active" : ""}`}> {/*Condicion ? Valor si la condición es verdadera : Valor si la condición es falsa*/}
+                
                 <a href="/">Inicio</a>
                 <a href="/about">Sobre mí</a>
                 <a href="/projects">Proyectos</a>
@@ -18,7 +30,9 @@ function Navbar({proyecto, descripcion}) {
                 <a href="/contact">Certificaciones</a>
             </div>
         </nav>
+                
     );
 }
 
 export default Navbar;
+
