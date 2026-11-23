@@ -1,5 +1,6 @@
 import "./Navbar.css";
 import { useState } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 {/* Nav recibe el prop "logo", enviado desde App.jsx*/}
 function Navbar({logo, profesion}) {
     const [menuAbierto, setMenuAbierto]= useState(false);
@@ -22,12 +23,13 @@ function Navbar({logo, profesion}) {
             {/*Cuando menuAbierto es true, se agrega la clase active CSS*/}
             <div className={`navbar-links ${menuAbierto ? "active" : ""}`}> {/*Condicion ? Valor si la condición es verdadera : Valor si la condición es falsa*/}
                 
-                <a href="/">Inicio</a>
-                <a href="/about">Sobre mí</a>
-                <a href="/projects">Proyectos</a>
-                <a href="/experience">Experiencia</a>
-                <a href="/contact">Contacto</a>
-                <a href="/contact">Certificaciones</a>
+                <Link to="/">Inicio</Link>
+                <Link to="/proyectos">Proyectos</Link>
+                <Link to="/contacto">Contacto</Link>
+                <Link to="/acerca-de">Sobre mí</Link>
+                <Link to="/certificaciones">Certificaciones</Link>
+                <Link to="/experiencia">Experiencia</Link>
+                <Link to="/home">Home</Link>
             </div>
         </nav>
                 

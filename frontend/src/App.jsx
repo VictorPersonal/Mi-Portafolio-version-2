@@ -1,29 +1,16 @@
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
-import ProjectCard from "./components/ProjectCard/ProjectCard";
 import Counter from "./components/Counter/counter";
 import ContactForm from "./components/ContactForm/ContactForm";
+import Project from "./pages/Projects";
+import About from "./pages/About";
+import Certifications from "./pages/Certifications";
+import Experience from "./pages/Experience";
+import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+
 
 function App() {
-    const projects = [
-    {
-        id: 1,
-        title: "Tienda Online",
-        description: "Aplicación web para gestionar productos.",
-        tecnology: "React"
-    },
-    {
-        id: 2,
-        title: "Sistema de Reservas",
-        description: "Sistema para administrar reservas.",
-        tecnology: "Python"
-    },
-    {
-        id: 3,
-        title: "Portafolio Personal",
-        description: "Mi portafolio profesional.",
-        tecnology: "React + FastAPI"
-    }
-];
 
     return (
         <>
@@ -31,30 +18,27 @@ function App() {
                 logo="Victor Oficial"
                 profesion="Desarrollador Web Full Stack"
             />
+            <Routes>
+                <Route path="/" element={
+                    <>
+                    <Counter/>
+                        <main>
+                            <h1>Mi portafolio profesional</h1>
+                            
 
-            <Counter
-                />
-            <main>
-                <h1>Mi portafolio profesional</h1>
-                <section>
-                    <h2>Mis Proyectos</h2>
-                    {/*Aquí van los proyectcards*/}
-                    {projects.map((project) => (
-                        <ProjectCard
-                            key={project.id}
-                            title={project.title}
-                            description={project.description}
-                            tecnology={project.tecnology}
-                        />
-                    ))}
-                </section>
-                <section>
-                    <h2>Contacto</h2>
-                    <ContactForm />
-                </section>
-            </main>
+                        </main>
+                    </>
+                } />
+                <Route path="/contacto" element={<ContactForm />} />
+                <Route path="/proyectos" element={<Project />} />
+                <Route path="/acerca-de" element={<About />} />
+                <Route path="/certificaciones" element={<Certifications />} />
+                <Route path="/experiencia" element={<Experience />} />
+                <Route path="/*" element={<NotFound />} />
+                <Route path="/home" element={<Home />} />
+                
+            </Routes>
         </>
-
         
     );
 }
